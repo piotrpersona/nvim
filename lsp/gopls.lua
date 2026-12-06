@@ -30,7 +30,6 @@ return {
             semanticTokens = false,
             directoryFilters = { "-vendor", "-node_modules", "-.git" },
             analyses = { fillstruct = true, unusedparams = true, nilness = true },
-            staticcheck = true,
         },
     },
 }

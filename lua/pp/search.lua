@@ -4,6 +4,10 @@ local map = vim.keymap.set
 local rg_files = "rg --files --no-messages --glob=!.git"
 local rank = vim.fs.joinpath(vim.fn.stdpath("config"), "scripts", "rank.awk")
 
+local function project_root()
+    return vim.fs.root(0, ".git") or vim.uv.cwd()
+end
+
 local function diffview(selected)
     local rev = selected[1]:match("^%x%x%x%x%x+") or selected[1]:match("^%S+")
     if not rev then
@@ -55,9 +59,9 @@ local function implementations()
     })
 end
 
-map("n", "<leader><leader>", fzf.live_grep_native, { desc = "Live grep" })
-map("n", "<leader>ff", function() fzf.files({ cmd = rg_files }) end, { desc = "Find files" })
-map("n", "<leader>fh", function() fzf.files({ cmd = rg_files .. " --hidden" }) end, { desc = "Find files (hidden)" })
+map("n", "<leader><leader>", function() fzf.live_grep_native({ cwd = project_root() }) end, { desc = "Live grep" })
+map("n", "<leader>ff", function() fzf.files({ cmd = rg_files, cwd = project_root() }) end, { desc = "Find files" })
+map("n", "<leader>fh", function() fzf.files({ cmd = rg_files .. " --hidden", cwd = project_root() }) end, { desc = "Find files (hidden)" })
 map("n", "<leader>fs", fzf.grep, { desc = "Grep prompt" })
 map({ "n", "v" }, "<leader>fc", fzf.grep_cword, { desc = "Grep word under cursor" })
 map("n", "<leader>fb", fzf.buffers, { desc = "Buffers" })
